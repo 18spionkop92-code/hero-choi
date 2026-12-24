@@ -23,9 +23,18 @@
   .go{align-self:stretch;text-align:center;background:#c8323f;color:#fff;font-weight:700;border-radius:8px;padding:10px}
   footer{margin-top:40px;color:#6c7594;font-size:12px}
   @media (prefers-reduced-motion:reduce){.game{transition:none}}
+  /* 처음 들어오면 로고가 먼저 써지고 사라진다. 누르면 바로 넘어간다 */
+  #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;background:#05060c;cursor:pointer;animation:bye .6s ease 2.6s forwards}
+  #splash .sig{width:min(76vw,440px);animation:write 1.5s ease-in-out .3s both}
+  #splash p{margin:14px 0 0;text-align:center;color:#8b93ab;font-size:12px;letter-spacing:.6em;animation:fade .6s 1.6s both}
+  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes bye{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){#splash .sig,#splash p{animation:none}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sig" role="img" aria-label="Hero Choi"></div><p>PRESENTS</p></div>
 <main>
   <div class="sig" role="img" aria-label="Hero Choi"></div>
   <h1>Hero Choi가 만든 게임, 해보세요</h1>
@@ -34,6 +43,9 @@
   <footer>게임 중에 Esc를 누르면… 해보면 압니다 🤫</footer>
 </main>
 <script>
+const splash = document.getElementById('splash');
+splash.onclick = () => splash.remove();
+splash.addEventListener('animationend', e => { if (e.animationName === 'bye') splash.remove(); });
 // 새 게임은 여기에 한 묶음만 더 적으면 카드가 생긴다. 개수 제한 없음, 그림(pic)은 없어도 된다
 const GAMES = [
   { name: '주간 업무분장표', kind: '타워 디펜스', url: 'https://18spionkop92-code.github.io/office-defense/',
